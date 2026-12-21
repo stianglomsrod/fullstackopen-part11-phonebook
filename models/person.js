@@ -9,7 +9,7 @@ const personSchema = new mongoose.Schema({
   },
   number: {
     type: String,
-    trim: true,
+    set: (number) => typeof number === 'string' ? number.replace(/\s+/g, '') : number,
     required: true,
     minLength: [8, 'Phone number must be at least 8 characters long'],
     validate: {
